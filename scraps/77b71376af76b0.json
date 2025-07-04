@@ -1,0 +1,18 @@
+{
+  "title": "Span: Safe Access to Contiguous Storage メモ",
+  "closed": false,
+  "archived": false,
+  "created_at": "2024-10-07",
+  "comments": [
+    {
+      "author": "kymmt",
+      "created_at": "2024-10-07",
+      "body_markdown": "PR: https://github.com/swiftlang/swift-evolution/pull/2307\n\nC# にあるような Span を実装する？"
+    },
+    {
+      "author": "kymmt",
+      "created_at": "2024-10-22",
+      "body_markdown": "Accept された\nhttps://github.com/swiftlang/swift-evolution/pull/2595"
+    }
+  ]
+}

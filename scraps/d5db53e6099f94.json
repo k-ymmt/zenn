@@ -1,0 +1,14 @@
+{
+  "title": "Vector, a fixed-size array メモ",
+  "closed": false,
+  "archived": false,
+  "created_at": "2024-10-08",
+  "comments": [
+    {
+      "author": "kymmt",
+      "created_at": "2024-10-08",
+      "body_markdown": "PR: https://github.com/swiftlang/swift-evolution/pull/2587\n\nRust にあるようなサイズ固定配列を用意する？",
+      "body_updated_at": "2024-10-08"
+    }
+  ]
+}

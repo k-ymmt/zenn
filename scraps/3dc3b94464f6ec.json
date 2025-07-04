@@ -1,0 +1,13 @@
+{
+  "title": "Integer Generic Parameters メモ",
+  "closed": false,
+  "archived": false,
+  "created_at": "2024-10-07",
+  "comments": [
+    {
+      "author": "kymmt",
+      "created_at": "2024-10-07",
+      "body_markdown": "PR: https://github.com/swiftlang/swift-evolution/pull/2553\n\nRust にあるような固定長配列型を宣言できるように Int 型に絞った Generics パラメータを宣言できるようにする？"
+    }
+  ]
+}

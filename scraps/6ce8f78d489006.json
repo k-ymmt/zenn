@@ -1,0 +1,13 @@
+{
+  "title": "A Vision for Accessors in Swift",
+  "closed": false,
+  "archived": false,
+  "created_at": "2024-11-14",
+  "comments": [
+    {
+      "author": "kymmt",
+      "created_at": "2024-11-14",
+      "body_markdown": "PR: https://github.com/swiftlang/swift-evolution/pull/2616\n\nSwift に対するアクセサの vision に関する文書"
+    }
+  ]
+}

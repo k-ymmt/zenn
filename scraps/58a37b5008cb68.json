@@ -1,0 +1,13 @@
+{
+  "title": "Modify and read accessors",
+  "closed": false,
+  "archived": false,
+  "created_at": "2024-10-31",
+  "comments": [
+    {
+      "author": "kymmt",
+      "created_at": "2024-10-31",
+      "body_markdown": "今でも似たような機能がすでに入っていると噂の modify アクセサと read アクセサを追加する提案。\nPR: https://github.com/swiftlang/swift-evolution/pull/2596"
+    }
+  ]
+}

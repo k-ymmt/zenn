@@ -1,0 +1,18 @@
+{
+  "title": "Raw identifiers メモ",
+  "closed": false,
+  "archived": false,
+  "created_at": "2024-10-07",
+  "comments": [
+    {
+      "author": "kymmt",
+      "created_at": "2024-10-07",
+      "body_markdown": "Pitch thread: https://forums.swift.org/t/pitch-revisiting-backtick-delimited-identifiers-that-allow-more-non-identifier-characters/74432\nPR: https://github.com/swiftlang/swift-evolution/pull/2570\n\nSwift に元々あるバッククォート(`) による変数・関数宣言を拡張していかなる文字列でも(?)受け付けられるようにする proposal。\n以下のような文字列で宣言することができるようになるっぽい。\n\n```swift\n@Test func `square returns x * x`() {\n  #expect(square(4) == 4 * 4)\n}\n\nenum ColorVariant {\n  case `50`\n  case `100`\n  case `200`\n}\nlet color = Color(hue: .red, variant: .`100`)\n```"
+    },
+    {
+      "author": "kymmt",
+      "created_at": "2024-10-07",
+      "body_markdown": "WIP"
+    }
+  ]
+}

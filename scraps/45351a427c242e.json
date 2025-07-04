@@ -1,0 +1,23 @@
+{
+  "title": "Swift の小ネタ集",
+  "closed": false,
+  "archived": false,
+  "created_at": "2021-12-03",
+  "comments": [
+    {
+      "author": "kymmt",
+      "created_at": "2021-12-03",
+      "body_markdown": "A-Z の配列を取得するコード\n\n```swift\nfunc uppercasedAlphabets() -> [String] {\n    Array(UnicodeScalar(\"A\").value ... UnicodeScalar(\"Z\").value)\n        .compactMap(UnicodeScalar.init)\n        .map(String.init)\n}\n```"
+    },
+    {
+      "author": "kymmt",
+      "created_at": "2022-01-01",
+      "body_markdown": "Combine で AnyPublisher<Output, Error> を AnyPublisher<Output, Never> に変換したい。\nつまり Error をなかったことにして AnyPublisher.sink(receiveValue:) を使いたい(sink(receiveValue:) を extension で生やせよという話だが)。\n\n```swift\nlet publisher: AnyPublisher<Output, Error> = ...\nlet noFailurePublisher: AnyPublisher<Output, Never> = publisher.catch { _ in Empty<Output, Never>(completeImmediately: false) }.eraseToAnyPublisher()\n```\n\nなおエラーがでることを予期してない(実行時にクラッシュさせたい)なら assertNoFailure() を使った方がよい。\n\n```swift\nlet publisher: AnyPublisher<Output, Error> = ...\nlet noFailurePublisher: AnyPublisher<Output, Never> = publisher.assertNoFailure().eraseToAnyPublisher()\n```"
+    },
+    {
+      "author": "kymmt",
+      "created_at": "2023-02-06",
+      "body_markdown": "Alamofire で lock をするプロパティを Property Wrapper を用いて定義できるようにしたの、アイデアとして面白い。\nhttps://github.com/Alamofire/Alamofire/blob/master/Source/Protected.swift#L86\n\n使い方:\n```swift\n@Protected var foo: Int\n\n// 書き込み\n$foo.write { foo in\n  foo = 1\n}\n\n// 読み取り\n$foo.read { foo in\n  print(fook)\n}\n```"
+    }
+  ]
+}

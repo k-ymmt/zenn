@@ -1,0 +1,34 @@
+{
+  "title": "nushell 雑記",
+  "closed": false,
+  "archived": true,
+  "created_at": "2023-05-14",
+  "comments": [
+    {
+      "author": "kymmt",
+      "created_at": "2023-05-14",
+      "body_markdown": "nushell についての適当メモ。\n主なソースは https://www.nushell.sh/book "
+    },
+    {
+      "author": "kymmt",
+      "created_at": "2023-05-14",
+      "body_markdown": "いわゆる\n\n```sh\ncommand > /dev/null 2>&1\n```\n\nをするコマンドは\n\n```sh\ncommand out+err> /dev/null\n```\n\nなお `out+err` と `>` の間にスペースがあると意図通り動かなくなる？"
+    },
+    {
+      "author": "kymmt",
+      "created_at": "2023-05-14",
+      "body_markdown": "nushell にはデフォルトで open コマンドがあるが、 macOS の open もめっちゃ便利なのでエイリアスする。\n\n```sh\ndef nuopen [arg, --row (-r)] {\n  if $raw {\n    open -r $arg\n  } else {\n    open $arg\n  }\n}\n\nalias open = ^open\n```"
+    },
+    {
+      "author": "kymmt",
+      "created_at": "2023-05-14",
+      "body_markdown": "カスタムコマンド(bash でいう function)は `def` を使う。\nhttps://www.nushell.sh/book/custom_commands.html\n\n```sh\n# 基本\ndef greet [name] {\n  $\"hello \\($name)\"\n}\n\n# $ greet nushell\n# output: hello nushell\n\n# sub command\ndef \"str mycommand\" [] {\n  \"hello\"\n}\n\n# $ str mycommand\n# output: hello\n\n# パラメータに型指定が可能\ndef greet [name: string] {\n  ...\n}\n\n# デフォルトの値も指定可能\ndef greet [name: string = \"nushell\"] {\n  ...\n}\n\n# オプショナルも可能\ndef greet [name?: string] {\n  if ($name == null) {\n    ...\n  } else {\n    ...\n  }\n}\n\n# よくあるフラグも定義可能\ndef greet [\n  name: string\n  --age (-a): int\n] {\n  $\"hello ($name) \\($age)\"\n}\n\n# $ greet --age 10 nushell\n# output: hello nushell 10\n\n# いわゆる可変長引数も可能\ndef greet [...name: string] {\n}\n\n# パイプラインの値を受け取るには $in(または each)\ndef greet [] {\n  echo $\"hello ($in)\"\n}\n\n# $ echo nushell | greet\n# output: hello nushell\n```",
+      "body_updated_at": "2023-05-14"
+    },
+    {
+      "author": "kymmt",
+      "created_at": "2023-05-14",
+      "body_markdown": "List に List を追加する方法。\n\n```sh\n[foo bar] | append [hoge nyarn]\n\n# output: [foo bar hoge nyarn]\n```"
+    }
+  ]
+}

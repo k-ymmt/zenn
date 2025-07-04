@@ -1,0 +1,27 @@
+{
+  "name": "zenn",
+  "version": "1.0.0",
+  "description": "* [📘 How to use](https://zenn.dev/zenn/articles/zenn-cli-guide)",
+  "homepage": "https://github.com/k-ymmt/zenn#readme",
+  "bugs": {
+    "url": "https://github.com/k-ymmt/zenn/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/k-ymmt/zenn.git"
+  },
+  "license": "MIT",
+  "author": "k-ymmt",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "textlint": "^15.1.1",
+    "textlint-rule-preset-ja-technical-writing": "^12.0.2",
+    "zenn-cli": "^0.1.162"
+  },
+  "dependencies": {
+  }
+}

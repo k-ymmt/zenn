@@ -1,0 +1,13 @@
+{
+  "title": "Unicode Normalization メモ",
+  "closed": false,
+  "archived": false,
+  "created_at": "2024-10-07",
+  "comments": [
+    {
+      "author": "kymmt",
+      "created_at": "2024-10-07",
+      "body_markdown": "PR: https://github.com/swiftlang/swift-evolution/pull/2512\n\nUnicode 正規化に関する proposal？"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+---
+plugins:
+filteres:
+rules:
+  preset-ja-technical-writing:
+    ja-no-mixed-period:
+      allowPeriodMarks: [":"]
+    no-exclamation-question-mark: false
+    ja-no-successive-word:
+      allowOnomatope: true
+      allow:
+        - "・"
+        - "。"
+        - "、"
+        - "！"
+        - "？"
+    ja-no-weak-phrase: false
+    no-doubled-joshi:
+      commaCharacters:
+        - "、"
+        - ","
+        - "("
+        - ")"
+    ja-no-mixed-period:
+      allowEmojiAtEnd: true

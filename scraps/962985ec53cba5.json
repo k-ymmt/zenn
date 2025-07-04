@@ -1,0 +1,13 @@
+{
+  "title": "Optional Strict Memory Safety for Swift メモ",
+  "closed": false,
+  "archived": false,
+  "created_at": "2024-10-15",
+  "comments": [
+    {
+      "author": "kymmt",
+      "created_at": "2024-10-15",
+      "body_markdown": "PR: https://github.com/swiftlang/swift-evolution/pull/2581\n\nMemory safety に関する vision？"
+    }
+  ]
+}
