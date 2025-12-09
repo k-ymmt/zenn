@@ -19,7 +19,7 @@ let descriptor = FetchDescriptor(predicate: messagePredicate)
 let jeremyMessages = try modelContext.fetch(descriptor)
 ```
 
-これにより型チェックによる安全性を享受しながらデータベースから値を取得できます。
+これにより型チェックによる安全性を享受しながら絞り込む条件を指定できます。
 
 自作の SQLite ラッパーを作っていたらこの機能が欲しくなって実装方法を調べたのでここにメモしておきます。
 
@@ -30,11 +30,13 @@ let jeremyMessages = try modelContext.fetch(descriptor)
 例を見ていきましょう。
 SQL で WHERE 句を書いていく場合、 Swift だと普通文字列になるのでタイポや構文エラーなどに弱いです。
 
-```sql
-SELECT (length, sender) FROM message WHERE length < "100" AND sendr == "Jeremy"
+```swift
+let query = """
+  SELECT (length, sender) FROM message WHERE length < "100" AND sendr == "Jeremy"
+  """
 ```
 
-ここまで露骨だと気づきやすいですが、この SQL のクエリがどんどん長くなっていた場合、間違いなく書くことはどんどん困難になっていきます。
+ここまで露骨だと気づきやすいですが、この SQL のクエリがどんどん長くなっていた場合、間違いに気づくことはどんどん困難になっていきます。
 
 そこで、 `#Predicate` の出番です！
 
@@ -53,7 +55,8 @@ let messagePredicate = #Predicate<Message> { message in
 }
 ```
 
-では次に自分の手で実装する方法を見ていきましょう。
+誤った書き方をコンパイラが指摘してくれるようになりました。これは安心ですね。
+では次に `Predicate` を使ってどうやって SQL のクエリに変換するのか、方法を見ていきましょう。
 
 ## Predicate で Swift の式を SQL のクエリに変換する
 Predicate を使う方法はいくつかありそうですが、そのうちの1つは PredicateExpression に[書いてあります](https://developer.apple.com/documentation/foundation/predicateexpression)。
@@ -85,7 +88,7 @@ extension PredicateExpressions.Equal: QueryPredicateExpression where LHS: QueryP
 ```
 
 このように対応したい式に対して定義した `QueryPredicateExpression` を適合させていくことで、変換することが可能になります。
-例では Swift では `==` で表現される値が等価かの式を、 SQL のクエリに合わせた `=` という文字列にしています。
+例では、 Swift の `==` を SQL のクエリに合わせた `=` に変換しています。
 
 この調子で全ての PredicateExpressions.XXX を適合させていくことで、 Swift の式を SQL のクエリに変換できそうですね！
 なお現在定義されている PredicateExpressions の一覧は下記になります。
@@ -208,7 +211,7 @@ Equal<KeyPath<KeyPath<Variable<Message>, String>, Int>, Value<Int>>
 
 はい、急にぶっ壊れた感じになりましたね。
 実は Predicate は一部のプロパティが特殊扱いされています。
-Array や String の count, first, last, isEmpty を判別するには `PredicateExpressions.KeyPath` の `kind` プロパティを見る必要があります。
+Array や String の count, first, last, isEmpty を判別するには `PredicateExpressions.KeyPath`(`Swift.KeyPath` ではない) の `kind` プロパティを見る必要があります。
 
 ```swift
 switch kind {
@@ -222,9 +225,6 @@ case .none:
   ...
 }
 ```
-
-また、 Optional<Wrapped> についてくる `.flatMap` も、 `PredicateExpressions.OptionalFlatMap` という固有の型になるので注意が必要えです。
-(ちなみに、 `Optional<Wrapped>.map` はそもそもサポートされていないらしく、コンパイルエラーになります)
 
 ## 完成形(未完成)
 ということで Predicate をいろいろ見ていきましたが、一旦主要なものに絞って仮で実装したのがこちら。
@@ -360,5 +360,5 @@ statement を使う予定なので外から渡される値は ? にしていま�
 
 ## まとめ
 Predicate(および #Predicate) を使って Swift の式を SQL のクエリに変換してみました。
-`PredicateExpressions.XXX` に対応するところは力技感がありますが、これにより Swift の型チェックの恩恵を受けながら SQL のクエリを構築できます。
+`PredicateExpressions.XXX` の全てを考慮していくのはなかなか骨が折れますが、これにより Swift の型チェックの恩恵を受けながら SQL のクエリを構築できます。
 なかなか面白い機能であり、個人的に好きなので他にも応用できないか検討したいところですね。
