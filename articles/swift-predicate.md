@@ -3,8 +3,11 @@ title: "[Swift]Predicate を使って Swift の式を SQL のクエリに変換�
 emoji: "🍣"
 type: "tech" # tech: 技術記事 / idea: アイデア
 topics: [swift]
-published: false
+published: true
 ---
+
+この記事は [Swift Advent Calendar](https://qiita.com/advent-calendar/2025/swift) 10日目の記事です。
+
 ## 概要
 SwiftData ではデータベースから値を絞り込む条件を `#Predicate` を使って表現できます。
 

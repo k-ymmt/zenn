@@ -3,7 +3,7 @@ title: "tuist/argus を使って iOS アプリのビルドのボトルネック�
 emoji: "🏄‍♂️"
 type: "tech"
 topics: [swift, iOS]
-published: false
+published: true
 ---
 
 このエントリーは [with Advent Calendar 2025](https://qiita.com/advent-calendar/2025/with) の10日目になります。
